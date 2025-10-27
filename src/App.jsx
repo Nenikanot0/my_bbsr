@@ -13,6 +13,9 @@ import Footer from './components/Footer';
 import EngineeringCollege from './components/EngineeringCollege';
 import { HeroSection } from './components/HeroSection';
 import TempleDialog from './components/TempleDialog';
+import { touristAttractions } from "./data/touristAttractions";
+import HistorySection from './components/HistorySection';
+import ShoppingPlaces from './components/ShoppingPlaces';
 
 const ExploreBhubaneswar = () => {
 
@@ -26,7 +29,7 @@ const ExploreBhubaneswar = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentCarousel((prev) => (prev + 1) % attractions.length);
+      setCurrentCarousel((prev) => (prev + 1) %  touristAttractions.length);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
@@ -38,7 +41,7 @@ const ExploreBhubaneswar = () => {
 
       {/* Hero Section */}
       <HeroSection/>
-
+      <HistorySection/>
       {/* Food Centers Section */}
       <FoodCenter/>
 
@@ -48,6 +51,7 @@ const ExploreBhubaneswar = () => {
       <TempleDialog/>
       {/* Tourist Attractions Carousel */}
       <TouristAttraction/>
+      <ShoppingPlaces/>
 
       {/* Top Engineering Colleges */}
       <EngineeringCollege/>
